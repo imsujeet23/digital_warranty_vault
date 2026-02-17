@@ -16,4 +16,4 @@ app.get("/health", (req, res) => {
 
 app.use("/api/warranties", warrantyRoutes);
 
-module.exports = app;   // 🔴 
+module.exports = app;   //  

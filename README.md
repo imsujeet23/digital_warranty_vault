@@ -1,185 +1,147 @@
-# Digital Warranty & Receipt Manager 
+# Digital Warranty Manager
 
-A full-stack web application that allows users to digitally manage product warranties by storing purchase information and automatically calculating warranty expiration dates. The system is implemented as part of a Master’s-level software engineering project and demonstrates modern web application architecture, integration, and testing practices.
+Full-stack web app for tracking product warranties with user registration/login and automatic warranty expiry date calculation.
 
-## 📌 Project Overview
+## Features
 
-Managing physical warranty cards and paper receipts is inconvenient and error-prone. This project addresses the problem by providing a centralized digital platform where users can store warranty-related information and track warranty validity periods.
+- User registration and login
+- Add warranties with product name, serial number, purchase date, and duration
+- Automatic expiry date calculation
+- View warranties for the currently logged-in user
+- Frontend and backend validation for core inputs
 
-The application is implemented using a client–server architecture with a RESTful backend and a modern single-page frontend.
+## Tech Stack
 
-## 🏗️ Architecture
+- Frontend: React, TypeScript, Vite, Tailwind CSS
+- Backend: Node.js, Express, Sequelize
+- Database: PostgreSQL
+- Auth/security: `bcrypt` password hashing
 
-The system follows a layered full-stack architecture:
+## Project Structure
 
-Frontend: React + TypeScript (Vite)
-
-Backend: Node.js + Express
-
-Database: PostgreSQL (via Sequelize ORM)
-
-API Communication: REST (JSON over HTTP)
-
-Frontend and backend are developed and executed as separate services and communicate through clearly defined API endpoints.
-
-## 🛠️ Technology Stack
-Frontend
-
-React
-
-TypeScript
-
-Vite
-
-Tailwind CSS
-
-Axios / Fetch-based API abstraction
-
-Backend
-
-Node.js
-
-Express.js
-
-Sequelize ORM
-
-PostgreSQL
-
-bcrypt (password hashing)
-
-Tooling
-
-Git & GitHub (version control)
-
-VS Code
-
-npm
-
-## ✨ Core Features
-
-User registration with input validation
-
-Warranty creation with automatic expiration date calculation
-
-Client-side and server-side validation
-
-RESTful API design
-
-Modular and maintainable code structure
-
-Prepared for future authentication-based authorization
-
-## 📂 Project Structure
+```text
 digital-warranty-manager/
-├── backend/
-│   ├── src/
-│   │   ├── controllers/
-│   │   ├── routes/
-│   │   ├── models/
-│   │   ├── config/
-│   │   ├── app.js
-│   │   └── server.js
-│   └── package.json
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── main.tsx
-│   ├── public/
-│   └── package.json
-│
-├── docs/
-│   └── diagrams/
-│
-└── README.md
+|- backend/
+|  |- src/
+|  |  |- config/
+|  |  |- controllers/
+|  |  |- models/
+|  |  |- routes/
+|  |  |- app.js
+|  |  |- server.js
+|  |- package.json
+|- frontend/
+|  |- src/
+|  |- public/
+|  |- package.json
+|- README.md
+```
 
-## 🚀 Getting Started
-Prerequisites
+## Prerequisites
 
-Node.js (v18+ recommended)
+- Node.js 18+
+- npm
+- PostgreSQL
 
-npm
+## Local Setup
 
-PostgreSQL
+### 1. Backend
 
-Backend Setup
+```bash
 cd backend
 npm install
+```
+
+Update database credentials in `backend/src/config/db.js`:
+
+```js
+const sequelize = new Sequelize("warranty_db", "postgres", "admin", {
+  host: "localhost",
+  dialect: "postgres",
+  logging: false,
+});
+```
+
+Then start the backend:
+
+```bash
 npm run dev
+```
 
+Backend runs on `http://localhost:5000`.
 
-The backend server will start on:
+### 2. Frontend
 
-http://localhost:5000
-
-Frontend Setup
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
+Frontend runs on the Vite default URL (usually `http://localhost:5173`).
 
-The frontend will be available at:
+The frontend proxies `/api` requests to `http://localhost:5000` via `frontend/vite.config.ts`.
 
-http://localhost:8080
+## API Overview
 
-🔌 API Endpoints (Overview)
-Authentication
+Base URL: `http://localhost:5000/api`
 
-POST /api/auth/register – Register a new user
+### Auth
 
-Warranties
+- `POST /auth/register`
+- `POST /auth/login`
 
-POST /api/warranties – Create a new warranty
+### Warranties
 
-GET /api/warranties – Retrieve all warranties
+- `GET /warranties`
+- `POST /warranties`
 
-## 🧪 Testing
+Warranty endpoints require the `x-user-email` header.  
+In the app, this is set automatically from `localStorage.currentUserEmail` after login/register.
 
-Testing was performed manually using:
+### Health Check
 
-Browser-based frontend interaction
+- `GET /health` -> confirms backend is running
 
-API testing tools (e.g., Postman / Thunder Client)
+## Example API Requests
 
-Validated scenarios include:
+```bash
+curl -X POST http://localhost:5000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d "{\"email\":\"user@example.com\",\"password\":\"Password123\"}"
+```
 
-Successful and invalid user registration
+```bash
+curl -X POST http://localhost:5000/api/warranties \
+  -H "Content-Type: application/json" \
+  -H "x-user-email: user@example.com" \
+  -d "{\"productName\":\"Laptop\",\"serialNumber\":\"ABC12345\",\"purchaseDate\":\"2025-01-10\",\"warrantyMonths\":24}"
+```
 
-Warranty creation with valid input
+## Scripts
 
-Rejection of invalid or incomplete warranty data
+### Backend (`backend/package.json`)
 
-Correct warranty expiration date calculation
+- `npm run dev` - start with `nodemon`
+- `npm start` - start with `node`
 
-## ⚠️ Limitations
+### Frontend (`frontend/package.json`)
 
-Warranty creation is not restricted by authentication in the current implementation.
+- `npm run dev` - start Vite dev server
+- `npm run build` - production build
+- `npm run preview` - preview production build
+- `npm run lint` - lint frontend
+- `npm run test` - run frontend tests with Vitest
 
-A fixed user identifier is used for warranty records to simplify development.
+## Current Limitations
 
-Receipt upload and notification features are planned but not implemented.
+- No JWT/session token yet; identity is based on `x-user-email`.
+- Database connection values are hardcoded in `backend/src/config/db.js`.
+- No receipt upload or reminder notifications yet.
 
-These limitations are intentional and documented, with the architecture prepared for future extensions.
+## Roadmap
 
-## 🔮 Future Enhancements
-
-JWT-based authentication and authorization
-
-User-specific warranty management
-
-Receipt upload and storage
-
-Warranty expiration notifications
-
-Deployment to a cloud platform
-
-## 🎓 Academic Context
-
-This project was developed as part of a Master’s-level software engineering course. The focus lies on clean architecture, maintainability, integration, and systematic testing rather than production deployment.
-
-## 👤 Author
-
-Sujeet Kumar
-Master’s Student – Software Engineering
+- Add JWT-based authentication/authorization
+- Move DB configuration to environment variables
+- Add receipt upload/storage
+- Add expiry reminders and notifications
