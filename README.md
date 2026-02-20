@@ -1,6 +1,12 @@
 # Digital Warranty Manager
 
-Full-stack web app for tracking product warranties with user registration/login and automatic warranty expiry date calculation.
+A full-stack web application that allows users to digitally manage product warranties by storing purchase information and automatically calculating warranty expiration dates. The system is implemented as part of a Master’s-level software engineering project and demonstrates modern web application architecture, integration, and testing practices.
+
+# Project Overview
+
+Managing physical warranty cards and paper receipts is inconvenient and error-prone. This project addresses the problem by providing a centralized digital platform where users can store warranty-related information and track warranty validity periods.
+
+The application is implemented using a client–server architecture with a RESTful backend and a modern single-page frontend.
 
 ## Features
 
