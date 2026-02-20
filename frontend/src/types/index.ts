@@ -35,7 +35,7 @@ export interface WarrantyRequest {
 
 // Warranty response from the API
 export interface WarrantyResponse {
-  id?: string;
+  id?: number;
   productName: string;
   serialNumber: string;
   purchaseDate: string;

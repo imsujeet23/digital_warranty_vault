@@ -60,3 +60,43 @@ exports.getWarranties = async (req, res) => {
     return res.status(500).json({ message: "Failed to fetch warranties" });
   }
 };
+
+exports.updateWarranty = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { productName, serialNumber, purchaseDate, warrantyMonths } = req.body;
+
+    if (!productName || !serialNumber || !purchaseDate || !warrantyMonths) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
+
+    const user = await getUserFromRequest(req);
+
+    if (!user) {
+      return res.status(401).json({ message: "Please login to edit warranties" });
+    }
+
+    const warranty = await Warranty.findOne({
+      where: { id, userId: user.id },
+    });
+
+    if (!warranty) {
+      return res.status(404).json({ message: "Warranty not found" });
+    }
+
+    const expiryDate = new Date(purchaseDate);
+    expiryDate.setMonth(expiryDate.getMonth() + Number(warrantyMonths));
+
+    await warranty.update({
+      productName,
+      serialNumber,
+      purchaseDate,
+      warrantyMonths,
+      expiryDate,
+    });
+
+    return res.status(200).json(warranty);
+  } catch (err) {
+    return res.status(500).json({ message: "Warranty update failed" });
+  }
+};

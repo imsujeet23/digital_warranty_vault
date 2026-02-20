@@ -48,6 +48,17 @@ export default function WarrantiesPage() {
     setWarranties((prev) => [warranty, ...prev]);
   };
 
+  /**
+   * Handles updates to existing warranties
+   */
+  const handleWarrantyUpdated = (updatedWarranty: WarrantyResponse) => {
+    setWarranties((prev) =>
+      prev.map((warranty) =>
+        warranty.id === updatedWarranty.id ? updatedWarranty : warranty
+      )
+    );
+  };
+
   return (
     <PageLayout>
       <div className="max-w-5xl mx-auto">
@@ -133,7 +144,8 @@ export default function WarrantiesPage() {
                 {warranties.map((warranty, index) => (
                   <WarrantyCard 
                     key={warranty.id || index} 
-                    warranty={warranty} 
+                    warranty={warranty}
+                    onWarrantyUpdated={handleWarrantyUpdated}
                   />
                 ))}
               </div>

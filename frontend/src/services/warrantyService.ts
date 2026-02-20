@@ -5,7 +5,7 @@
  * creating, retrieving, and managing product warranties.
  */
 
-import { post, get } from './api';
+import { post, get, put } from './api';
 import { WarrantyRequest, WarrantyResponse, ApiResponse } from '@/types';
 
 /**
@@ -45,6 +45,26 @@ export async function createWarranty(
  */
 export async function getWarranties(): Promise<ApiResponse<WarrantyResponse[]>> {
   return get<WarrantyResponse[]>('/warranties');
+}
+
+/**
+ * Updates an existing warranty record
+ */
+export async function updateWarranty(
+  id: number,
+  productName: string,
+  serialNumber: string,
+  purchaseDate: string,
+  warrantyMonths: number
+): Promise<ApiResponse<WarrantyResponse>> {
+  const payload: WarrantyRequest = {
+    productName,
+    serialNumber,
+    purchaseDate,
+    warrantyMonths,
+  };
+
+  return put<WarrantyResponse>(`/warranties/${id}`, payload);
 }
 
 /**
