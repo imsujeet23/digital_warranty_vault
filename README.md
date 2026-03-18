@@ -54,7 +54,7 @@ digital-warranty-manager/
 ### 1. Backend
 
 ```bash
-cd backend
+cd backend 
 npm install
 ```
 
@@ -95,7 +95,7 @@ Base URL: `http://localhost:5000/api`
 ### Auth
 
 - `POST /auth/register`
-- `POST /auth/login`
+- `POST /auth/login``
 
 ### Warranties
 
@@ -145,7 +145,7 @@ curl -X POST http://localhost:5000/api/warranties \
 - Database connection values are hardcoded in `backend/src/config/db.js`.
 - No receipt upload or reminder notifications yet.
 
-## Roadmap
+## Future Updates
 
 - Add JWT-based authentication/authorization
 - Move DB configuration to environment variables
